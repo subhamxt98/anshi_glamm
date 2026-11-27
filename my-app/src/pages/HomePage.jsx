@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react' // 👈 useEffect add kiya
+import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import axios from 'axios' // 👈 axios import kiya
+import axios from 'axios'
 import { cld } from '../utils/cloudinary'
 import './css/home.css'
 
@@ -18,14 +18,13 @@ const HomePage = () => {
     const fetchHomeData = async () => {
       try {
         const backendURL = import.meta.env.VITE_API_URL || "http://localhost:5000/api"
-        
-        // Dono API calls ek saath (Parallel) bhej rahe hain
+
         const [productsRes, categoriesRes] = await Promise.all([
           axios.get(`${backendURL}/items`),
           axios.get(`${backendURL}/categories`)
         ])
 
-        // Products ko format karna
+        // Products format
         const formattedProducts = productsRes.data.map((item) => ({
           id: item._id,
           name: item.name,
@@ -39,17 +38,16 @@ const HomePage = () => {
         }))
         setDbProducts(formattedProducts)
 
-        // Categories ko format karna (Agar database mein categories hain)
+        // Categories format
         if (categoriesRes.data.length > 0) {
           const formattedCats = categoriesRes.data.map((cat) => ({
             id: cat._id,
             name: cat.name,
-            count: cat.count || 0, // Agar count DB mein nahi hai toh 0 dikhega
+            count: cat.count || 0,
             image: cat.image
           }))
           setDbCategories(formattedCats)
         } else {
-          // Fallback: Agar DB mein categories nahi hain toh purani hardcoded use karo
           setDbCategories([
             { id: 1, name: 'Lips', count: 24, image: cld('anshie-glam/categories/lips', { w: 500, h: 600 }) },
             { id: 2, name: 'Eyes', count: 18, image: cld('anshie-glam/categories/eyes', { w: 500, h: 600 }) },
@@ -68,7 +66,7 @@ const HomePage = () => {
     fetchHomeData()
   }, [])
 
-  // ===== TESTIMONIALS (Static rahenge) =====
+  // ===== TESTIMONIALS =====
   const testimonials = [
     {
       id: 1,
@@ -96,7 +94,7 @@ const HomePage = () => {
     },
   ]
 
-  // ===== INSTAGRAM (Static rahenge) =====
+  // ===== INSTAGRAM =====
   const instagramImages = [
     cld('anshie-glam/instagram/1', { w: 400, h: 400 }),
     cld('anshie-glam/instagram/2', { w: 400, h: 400 }),
@@ -151,22 +149,58 @@ const HomePage = () => {
                   Our Story
                 </Link>
               </div>
-              <div className="hero-stats d-flex flex-wrap align-items-center">
-                <div className="hero-stat">
-                  <span className="hero-stat-number">50K+</span>
-                  <span className="hero-stat-label">Happy Customers</span>
+
+              {/* ✅ PREMIUM HERO STATS (Clean Box Format) */}
+              <div 
+                className="hero-stats-clean d-flex flex-wrap align-items-center justify-content-between mt-4 p-3" 
+                style={{ 
+                  background: '#FFFFFF', 
+                  borderRadius: '12px', 
+                  border: '1px solid #E9E9EB', 
+                  boxShadow: '0 8px 24px rgba(0,0,0,0.04)',
+                  maxWidth: '540px'
+                }}
+              >
+                {/* 1. Rating */}
+                <div className="d-flex flex-column align-items-center px-2 flex-fill">
+                  <div className="d-flex align-items-center gap-1 mb-1">
+                    <h4 className="mb-0" style={{ fontSize: '20px', fontWeight: '800', color: '#282C3F' }}>4.9</h4>
+                    <div className="d-flex text-warning" style={{ fontSize: '12px' }}>
+                      <i className="bi bi-star-fill"></i>
+                      <i className="bi bi-star-fill"></i>
+                      <i className="bi bi-star-fill"></i>
+                      <i className="bi bi-star-fill"></i>
+                      <i className="bi bi-star-half"></i>
+                    </div>
+                  </div>
+                  <span style={{ fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: '#94969F', fontWeight: '600' }}>
+                    12K+ Reviews
+                  </span>
                 </div>
-                <div className="hero-stat-divider" />
-                <div className="hero-stat">
-                  <span className="hero-stat-number">200+</span>
-                  <span className="hero-stat-label">Premium Products</span>
+                
+                <div style={{ width: '1px', height: '36px', background: '#E9E9EB' }}></div>
+
+                {/* 2. Customers */}
+                <div className="d-flex flex-column align-items-center px-2 flex-fill">
+                  <h4 className="mb-1" style={{ fontSize: '20px', fontWeight: '800', color: '#282C3F' }}>50K+</h4>
+                  <span style={{ fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: '#94969F', fontWeight: '600' }}>
+                    Happy Customers
+                  </span>
                 </div>
-                <div className="hero-stat-divider" />
-                <div className="hero-stat">
-                  <span className="hero-stat-number">4.9</span>
-                  <span className="hero-stat-label">Average Rating</span>
+
+                <div style={{ width: '1px', height: '36px', background: '#E9E9EB' }}></div>
+
+                {/* 3. Trust Badge */}
+                <div className="d-flex flex-column align-items-center px-2 flex-fill">
+                  <div className="mb-1 d-flex align-items-center">
+                    <i className="bi bi-patch-check-fill text-success" style={{ fontSize: '20px' }}></i>
+                  </div>
+                  <span style={{ fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: '#94969F', fontWeight: '600', textAlign: 'center' }}>
+                    100% Authentic
+                  </span>
                 </div>
               </div>
+
             </div>
           </div>
         </div>

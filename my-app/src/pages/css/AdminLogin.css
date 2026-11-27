@@ -1,0 +1,253 @@
+/* ============================================================
+   ANSHIÉ's GLAM — ADMIN LOGIN (Fully Responsive)
+   Matches admin panel theme: #FF3F6C, #1A1C23, #F4F5F7
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+/* ===== WRAPPER ===== */
+.admin-login-wrapper {
+  min-height: 100vh;
+  min-height: 100dvh; /* mobile address bar fix */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 63, 108, 0.10), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(26, 28, 35, 0.08), transparent 45%),
+    #1A1C23;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== CARD ===== */
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 40px 36px;
+  animation: adminFadeUp 0.45s ease both;
+}
+
+@keyframes adminFadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BRAND ===== */
+.admin-login-brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.admin-login-brand h1 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FF3F6C;
+  letter-spacing: 1.5px;
+  margin: 0 0 4px;
+}
+
+.admin-login-brand p {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7E808C;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* ===== FORM ===== */
+.admin-login-form h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1A1C23;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.admin-login-subtitle {
+  font-size: 13px;
+  color: #7E808C;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* ===== ERROR ===== */
+.admin-login-error {
+  background: #FFF0F2;
+  border: 1px solid #FFC0CB;
+  color: #D63384;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+/* ===== INPUTS ===== */
+.admin-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.admin-input-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1C23;
+}
+
+.admin-input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #D4D5D9;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1A1C23;
+  background: #FAFAFA;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.admin-input-group input::placeholder {
+  color: #A0A3AD;
+}
+
+.admin-input-group input:focus {
+  border-color: #FF3F6C;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(255, 63, 108, 0.1);
+}
+
+/* ===== PASSWORD FIELD ===== */
+.admin-password-field {
+  position: relative;
+}
+
+.admin-password-field input {
+  padding-right: 48px; /* space for toggle button */
+}
+
+.admin-toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.admin-toggle-password:hover {
+  background: #F4F5F7;
+}
+
+/* ===== BUTTON ===== */
+.admin-login-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #FF3F6C;
+  color: #FFFFFF;
+  border: none;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  margin-top: 6px;
+}
+
+.admin-login-btn:hover:not(:disabled) {
+  background: #E6355F;
+}
+
+.admin-login-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.admin-login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ===== SPINNER ===== */
+.admin-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: adminSpin 0.7s linear infinite;
+}
+
+@keyframes adminSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== FOOTER ===== */
+.admin-login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: #A0A3AD;
+}
+
+/* ============================================================
+   RESPONSIVE — Tablets & Mobiles
+   ============================================================ */
+@media (max-width: 768px) {
+  .admin-login-wrapper {
+    padding: 16px;
+  }
+
+  .admin-login-card {
+    padding: 32px 24px;
+    border-radius: 14px;
+  }
+
+  .admin-login-brand h1 {
+    font-size: 18px;
+  }
+
+  .admin-login-form h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .admin-login-card {
+    padding: 26px 18px;
+  }
+
+  .admin-input-group input {
+    padding: 12px 14px;
+    font-size: 14px; /* prevent iOS zoom on focus */
+  }
+
+  .admin-login-btn {
+    padding: 13px 16px;
+  }
+}
+
+/* ===== iOS SAFE AREA ===== */
+@supports (padding: max(0px)) {
+  .admin-login-wrapper {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}

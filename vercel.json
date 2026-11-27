@@ -1,27 +1,28 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "backend": {
-      "root": "backend",
-      "framework": "express"
+  "version": 2,
+  "builds": [
+    {
+      "src": "my-app/package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "dist" }
     },
-    "my-app": {
-      "root": "my-app",
-      "framework": "vite"
+    {
+      "src": "backend/server.js",
+      "use": "@vercel/node"
     }
-  },
-  "rewrites": [
+  ],
+  "routes": [
     {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "backend"
-      }
+      "src": "/api/(.*)",
+      "dest": "backend/server.js"
     },
     {
-      "source": "/(.*)",
-      "destination": {
-        "service": "my-app"
-      }
+      "src": "/assets/(.*)",
+      "dest": "my-app/assets/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "my-app/index.html"
     }
   ]
 }

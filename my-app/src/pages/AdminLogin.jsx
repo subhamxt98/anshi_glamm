@@ -1,13 +1,15 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
+import './css/AdminLogin.css'
 
 const AdminLogin = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  
+
   const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
@@ -25,13 +27,10 @@ const AdminLogin = () => {
         return
       }
 
-      // ✅ Direct localStorage mein save karein
       localStorage.setItem('ishani_user', JSON.stringify(data))
       localStorage.setItem('ishani_token', data.token)
-      
-      // ✅ Page reload karein taaki AuthContext naya user utha le
-      window.location.href = '/admin' 
-      
+
+      window.location.href = '/admin'
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed')
       setLoading(false)
@@ -39,30 +38,67 @@ const AdminLogin = () => {
   }
 
   return (
-    <div style={{ padding: '100px', textAlign: 'center', background: '#1A1C23', minHeight: '100vh', color: '#fff' }}>
-      <div style={{ maxWidth: '400px', margin: '0 auto', background: '#fff', padding: '40px', borderRadius: '10px', color: '#000' }}>
-        <h2>Admin Login</h2>
-        {error && <p style={{ color: 'red' }}>{error}</p>}
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px', marginTop: '20px' }}>
-          <input 
-            type="email" 
-            placeholder="Admin Email" 
-            value={email} 
-            onChange={(e) => setEmail(e.target.value)} 
-            required 
-            style={{ padding: '10px', border: '1px solid #ccc', borderRadius: '5px' }}
-          />
-          <input 
-            type="password" 
-            placeholder="Password" 
-            value={password} 
-            onChange={(e) => setPassword(e.target.value)} 
-            required 
-            style={{ padding: '10px', border: '1px solid #ccc', borderRadius: '5px' }}
-          />
-          <button type="submit" disabled={loading} style={{ padding: '10px', background: '#FF3F6C', color: '#fff', border: 'none', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}>
+    <div className="admin-login-wrapper">
+      <div className="admin-login-card">
+        <div className="admin-login-brand">
+          <h1>ANSHIÉ's GLAM</h1>
+          <p>Admin Panel</p>
+        </div>
+
+        <form className="admin-login-form" onSubmit={handleSubmit} noValidate>
+          <h2>Admin Login</h2>
+          <p className="admin-login-subtitle">Sign in to manage your store</p>
+
+          {error && <div className="admin-login-error">{error}</div>}
+
+          <div className="admin-input-group">
+            <label htmlFor="adminEmail">Email Address</label>
+            <input
+              id="adminEmail"
+              type="email"
+              placeholder="admin@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="username"
+              required
+            />
+          </div>
+
+          <div className="admin-input-group">
+            <label htmlFor="adminPassword">Password</label>
+            <div className="admin-password-field">
+              <input
+                id="adminPassword"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                className="admin-toggle-password"
+                onClick={() => setShowPassword((s) => !s)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? '🙈' : '👁'}
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="admin-login-btn"
+            disabled={loading}
+          >
+            {loading ? <span className="admin-spinner" /> : null}
             {loading ? 'Logging in...' : 'Login'}
           </button>
+
+          <p className="admin-login-footer">
+            © {new Date().getFullYear()} ANSHIÉ's GLAM. All rights reserved.
+          </p>
         </form>
       </div>
     </div>

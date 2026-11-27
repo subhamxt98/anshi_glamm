@@ -5,7 +5,7 @@ import axios from 'axios'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { handlePayment } from '../utils/razorpay'
-import './css/checkout.css'
+import './css/Checkout.css'
 
 const CheckoutPage = () => {
   const { cartItems, getSubtotal, clearCart } = useCart()
