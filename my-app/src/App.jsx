@@ -19,6 +19,9 @@ import ResetPassword from "./pages/ResetPassword";
 import AdminLogin from "./pages/AdminLogin";
 import AdminPanel from "./pages/AdminPanel";
 
+// ✅ AI Chatbot Import
+import AIChatbot from "./components/common/AIChatbot";
+
 import { useAuth } from "./context/AuthContext";
 
 const ProtectedRoute = ({ children }) => {
@@ -79,6 +82,9 @@ function App() {
 
       {/* ✅ Agar Admin route NAHI hai, tabhi Footer dikhao */}
       {!isAdminRoute && <Footer />}
+
+      {/* ✅ AI Chatbot (Sirf normal user ke liye, admin ke liye nahi) */}
+      {!isAdminRoute && <AIChatbot />}
     </>
   );
 }

@@ -44,8 +44,11 @@ app.use('/api/cart', require('./routes/cartRouter'))
 app.use('/api/categories', require('./routes/categoryRoutes'))
 app.use('/api/customers', require('./routes/customerRoutes'))
 
-// 3. Admin Routes (✅ YEH MISSING THA)
+// 3. Admin Routes
 app.use('/api/admin', require('./routes/adminRoutes'))
+
+// 4. AI Route (✅ YEH NAYI LINE ADD KI HAI)
+app.use('/api/ai', require('./routes/aiRoutes'))
 
 
 // ==========================================
