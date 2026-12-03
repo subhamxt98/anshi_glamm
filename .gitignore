@@ -24,3 +24,7 @@ backend/env.test
 .env
 .env.*
 backend/env.test
+
+.env
+.env.*
+backend/env.test
